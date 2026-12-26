@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>석문어 대시보드</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;background:#f2f2f4;color:#222}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+#gate{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#gate h1{font-size:20px;margin:0}#gate p{color:#777;margin:0;font-size:14px}
+#pw{font-size:22px;letter-spacing:8px;text-align:center;width:180px;padding:12px;border:1px solid #ccc;border-radius:12px}
+button{font-size:16px;padding:12px 36px;border:0;border-radius:12px;background:#333;color:#fff}
+#err{color:#b00;font-size:14px;min-height:18px}
+header{padding:8px 2px 14px}h1{font-size:21px;margin:0}.sub{color:#777;font-size:13px;margin:6px 0 0}
+section{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}h2{font-size:16px;margin:0 0 12px}
+.total{display:flex;align-items:baseline;gap:10px;background:#eee;border-radius:10px;padding:12px;margin-bottom:12px}
+.total strong{font-size:24px;flex:1;text-align:right}.total span{color:#666;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:#777;font-weight:600;border-bottom:1px solid #ddd}tr.alt td{background:#f5f5f7}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px}.b1{background:#333}.b2{background:#aaa}.b3{background:#0f766e}
+.legend{font-size:12px;color:#666;margin:8px 0 0}
+.mbar{width:34%}.mbar i{display:block;height:10px;background:#999;border-radius:5px}
+footer{text-align:center;color:#999;font-size:12px;padding:6px 0 20px}
+</style></head><body><div class="wrap">
+<div id="gate"><h1>석문어 대시보드</h1><p>비밀번호를 입력하세요</p>
+<input id="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+<button id="go">열기</button><div id="err"></div></div>
+<div id="app" hidden></div></div>
+<script>
+const S="aSGueepZyNuPPgIDiWO3pQ==",I="WMthOrhrMW6eWIF3",D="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";
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open(){
+ const pw=document.getElementById('pw').value;
+ try{
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(S),iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(I)},key,b(D));
+  document.getElementById('app').innerHTML=new TextDecoder().decode(pt);
+  document.getElementById('app').hidden=false;document.getElementById('gate').remove();
+ }catch(e){document.getElementById('err').textContent='비밀번호가 맞지 않습니다';}
+}
+document.getElementById('go').onclick=open;
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')open()});
+document.getElementById('pw').focus();
+</script></body></html>
